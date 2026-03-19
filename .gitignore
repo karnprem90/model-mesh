@@ -1,0 +1,55 @@
+# ModelMesh .gitignore
+
+# ── Python ───────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ────────────────────
+.venv/
+venv/
+ENV/
+env/
+
+# ── IDE ──────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Testing ──────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Type checking / Linting ──────────────────
+.mypy_cache/
+.ruff_cache/
+
+# ── Environment ──────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# Do NOT ignore .env.example (it's a template)
+!.env.example
+
+# ── Docker ───────────────────────────────────
+# Don't ignore docker-compose files
+
+# ── Node / Frontend ─────────────────────────
+node_modules/
+.next/
+out/
+.vercel
+
+# ── OS ───────────────────────────────────────
+.DS_Store
+Thumbs.db

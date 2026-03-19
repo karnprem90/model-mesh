@@ -1,0 +1,52 @@
+# ===========================================
+# ModelMesh Docker Compose
+# ===========================================
+#
+# WHY DOCKER COMPOSE:
+#   Defines the entire local dev environment in one file.
+#   `docker-compose up` starts PostgreSQL + Redis.
+#   No manual installation, no version conflicts, identical for every developer.
+#
+# WHAT'S HERE:
+#   - PostgreSQL 16 (database)
+#   - Redis 7 (cache + rate limiting)
+#
+# WHAT'S NOT HERE (yet):
+#   - The app itself (we run it locally with uvicorn for faster dev iteration)
+#   - Jaeger/Tempo (tracing - added when needed)
+#   - Prometheus/Grafana (metrics - added when needed)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: modelmesh-postgres
+    environment:
+      POSTGRES_USER: modelmesh
+      POSTGRES_PASSWORD: modelmesh
+      POSTGRES_DB: modelmesh
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U modelmesh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: modelmesh-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:
